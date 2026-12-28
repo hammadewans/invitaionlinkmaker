@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f2eb">
+  <title>Wedding Card Link Maker</title>
+  <meta name="description" content="Create a personal wedding invitation link and share it with your loved ones.">
+
+  <meta property="og:title" content="Wedding Card Link Maker">
+  <meta property="og:description" content="Create a personal wedding invitation link and share it with your loved ones.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://adewans.github.io/bushrawedsimran/">
+  <meta property="og:site_name" content="Wedding Card Link Maker">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Wedding Card Link Maker">
+  <meta name="twitter:description" content="Create a personal wedding invitation link and share it with your loved ones.">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #28362e;
+      --muted: #788078;
+      --green: #496751;
+      --gold: #c49a5a;
+      --paper: #fffefa;
+      --wash: #f7f2eb;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(196, 154, 90, .13), transparent 30rem),
+        radial-gradient(ellipse at 95% 85%, rgba(73, 103, 81, .11), transparent 28rem),
+        var(--wash);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .maker-shell { max-width: 1040px; }
+    .eyebrow {
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .page-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 5vw, 3.5rem);
+      letter-spacing: -.045em;
+    }
+    .maker-card {
+      overflow: hidden;
+      border: 1px solid rgba(73, 103, 81, .12);
+      border-radius: 1.5rem;
+      background: var(--paper);
+      box-shadow: 0 24px 70px rgba(48, 57, 48, .1);
+    }
+    .form-pane { padding: clamp(1.5rem, 4vw, 3rem); }
+    .preview-pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100%;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      background: #f1eee5;
+    }
+    .form-label { color: #414b43; font-weight: 650; }
+    .form-control {
+      min-height: 3.25rem;
+      border-color: #e2e4dd;
+      border-radius: .8rem;
+    }
+    .form-control:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 .22rem rgba(73, 103, 81, .14);
+    }
+    .event-option { position: relative; }
+    .event-option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .event-option label {
+      display: block;
+      padding: 1rem 1.1rem;
+      border: 1px solid #e2e4dd;
+      border-radius: .9rem;
+      background: white;
+      cursor: pointer;
+      transition: border-color .2s, background-color .2s, transform .2s;
+    }
+    .event-option label:hover { transform: translateY(-2px); }
+    .event-option input:checked + label {
+      border-color: var(--green);
+      background: #f1f5f0;
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+    .event-option input:focus-visible + label {
+      outline: 3px solid rgba(73, 103, 81, .25);
+      outline-offset: 2px;
+    }
+    .event-title { display: block; font-weight: 700; }
+    .event-caption { color: var(--muted); font-size: .84rem; }
+    .family-choice {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: 1rem;
+      border: 1px solid #e2e4dd;
+      border-radius: .9rem;
+      background: #fff;
+    }
+    .family-choice .form-check-input {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0;
+      cursor: pointer;
+    }
+    .btn-forest {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: var(--green);
+      --bs-btn-border-color: var(--green);
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: #3c5944;
+      --bs-btn-hover-border-color: #3c5944;
+      --bs-btn-disabled-bg: #a4b0a5;
+      --bs-btn-disabled-border-color: #a4b0a5;
+      min-height: 3.1rem;
+      border-radius: .8rem;
+      font-weight: 650;
+    }
+    .btn-whatsapp {
+      --bs-btn-color: #fff;
+      --bs-btn-bg: #278b56;
+      --bs-btn-border-color: #278b56;
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: #207548;
+      --bs-btn-hover-border-color: #207548;
+      min-height: 3.1rem;
+      border-radius: .8rem;
+      font-weight: 650;
+    }
+    .invite-preview {
+      position: relative;
+      width: min(100%, 340px);
+      min-height: 400px;
+      padding: 2.4rem 1.7rem;
+      border: 1px solid rgba(196, 154, 90, .52);
+      outline: 1px solid rgba(196, 154, 90, .52);
+      outline-offset: 6px;
+      color: #f8f2e7;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 10%, rgba(255,255,255,.1), transparent 45%),
+        #354e3d;
+      box-shadow: 0 18px 38px rgba(40, 54, 46, .22);
+    }
+    .preview-flourish { color: #d7b878; font-size: 1.55rem; }
+    .preview-kicker { color: #dfc995; font-size: .67rem; letter-spacing: .22em; }
+    .preview-name {
+      overflow-wrap: anywhere;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+    }
+    .preview-rule { width: 54px; height: 1px; margin: 1.2rem auto; background: #d7b878; }
+    .preview-event { font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; }
+    .preview-note { color: #d9dfd7; font-size: .86rem; }
+    .url-box {
+      overflow-wrap: anywhere;
+      min-height: 3rem;
+      padding: .8rem 1rem;
+      border: 1px dashed #d3d8cf;
+      border-radius: .75rem;
+      color: #566158;
+      background: #f8f9f6;
+      font-size: .88rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .helper-text { color: var(--muted); font-size: .86rem; }
+
+    @media (max-width: 767.98px) {
+      .preview-pane { min-height: auto; }
+      .invite-preview { min-height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container maker-shell py-4 py-md-5">
+    <header class="mb-4 mb-md-5 text-center">
+      <div class="eyebrow mb-2">A little celebration, shared</div>
+      <h1 class="page-title mb-2">Wedding Card Link Maker</h1>
+      <p class="text-secondary mb-0">Create a personal invitation link and share it with your loved ones.</p>
+    </header>
+
+    <section class="maker-card">
+      <div class="row g-0">
+        <div class="col-md-7">
+          <div class="form-pane">
+            <h2 class="h4 mb-1">Personalise your invite</h2>
+            <p class="helper-text mb-4">Add a name and choose the celebration to make a link.</p>
+
+            <form id="inviteForm">
+              <fieldset class="mb-4">
+                <legend class="form-label fs-6 mb-1">Choose event(s) <span class="text-danger">*</span></legend>
+                <div class="form-text mb-2" id="eventHelp">Select at least one. You can choose both.</div>
+                <div class="row g-2">
+                  <div class="col-6 event-option">
+                    <input type="checkbox" name="event" id="nikah" value="nikah" checked aria-describedby="eventHelp">
+                    <label for="nikah">
+                      <span class="event-title">Nikah</span>
+                      <span class="event-caption">The wedding ceremony</span>
+                    </label>
+                  </div>
+                  <div class="col-6 event-option">
+                    <input type="checkbox" name="event" id="walima" value="walima" aria-describedby="eventHelp">
+                    <label for="walima">
+                      <span class="event-title">Walima</span>
+                      <span class="event-caption">The wedding reception</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="mb-4">
+                <label for="guestName" class="form-label">Guest name <span class="text-danger">*</span></label>
+                <input class="form-control" id="guestName" name="guestName" type="text"
+                       placeholder="e.g. Farhan Ansari" autocomplete="name" maxlength="100" required>
+                <div class="form-text">The invitation will be addressed to this name.</div>
+              </div>
+
+              <div class="family-choice mb-4">
+                <input class="form-check-input flex-shrink-0" type="checkbox" id="withFamily">
+                <label for="withFamily" class="mb-0">
+                  <span class="d-block fw-semibold">Invite with family</span>
+                  <span class="helper-text">Add a family invite to the card link</span>
+                </label>
+              </div>
+
+              <label class="form-label" for="generatedUrl">Your invitation link</label>
+              <div class="url-box mb-3" id="generatedUrl" aria-live="polite"
+                   aria-label="Invitation link preview. Use the Copy link button to copy.">Enter a guest name to create your link.</div>
+
+              <div class="d-grid d-sm-flex gap-2">
+                <button class="btn btn-forest flex-fill" id="copyButton" type="button" disabled>
+                  Copy link
+                </button>
+                <button class="btn btn-whatsapp flex-fill" id="whatsappButton" type="button" disabled>
+                  Share on WhatsApp
+                </button>
+              </div>
+              <p class="small text-success mt-3 mb-0" id="feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <aside class="col-md-5 preview-pane" aria-label="Invitation preview">
+          <div class="invite-preview d-flex flex-column align-items-center justify-content-center">
+            <div class="preview-flourish mb-3" aria-hidden="true">❧</div>
+            <div class="preview-kicker mb-3">YOU ARE CORDIALLY INVITED</div>
+            <div class="preview-note mb-2">Dear</div>
+            <div class="preview-name fw-medium" id="previewName">Your guest</div>
+            <div class="preview-rule"></div>
+            <div class="preview-note">to celebrate our</div>
+            <div class="preview-event my-2" id="previewEvent">Nikah</div>
+            <div class="preview-note mt-2" id="previewFamily"></div>
+            <div class="preview-flourish mt-4" aria-hidden="true">✦</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="text-center helper-text mt-4">
+      A thoughtful invite makes every celebration more special.
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const baseUrl = "https://adewans.github.io/bushrawedsimran/";
+      const nameInput = document.getElementById("guestName");
+      const familyInput = document.getElementById("withFamily");
+      const urlOutput = document.getElementById("generatedUrl");
+      const copyButton = document.getElementById("copyButton");
+      const whatsappButton = document.getElementById("whatsappButton");
+      const feedback = document.getElementById("feedback");
+      const previewName = document.getElementById("previewName");
+      const previewEvent = document.getElementById("previewEvent");
+      const previewFamily = document.getElementById("previewFamily");
+      const eventHelp = document.getElementById("eventHelp");
+      let invitationUrl = "";
+
+      function selectedEvents() {
+        return [...document.querySelectorAll('input[name="event"]:checked')].map((input) => input.value);
+      }
+
+      function updateInvite() {
+        const name = nameInput.value.trim();
+        const events = selectedEvents();
+        const canShare = name.length > 0 && events.length > 0;
+        const fragment = name
+          ? `#name=${encodeURIComponent(name)}${familyInput.checked ? "&withfamily" : ""}`
+          : "";
+
+        invitationUrl = canShare ? `${baseUrl}?${events.join("&")}${fragment}` : "";
+        urlOutput.textContent = invitationUrl || (name
+          ? "Choose Nikah, Walima, or both to create your link."
+          : "Enter a guest name to create your link.");
+        copyButton.disabled = !canShare;
+        whatsappButton.disabled = !canShare;
+        previewName.textContent = name || "Your guest";
+        previewEvent.textContent = events.length
+          ? events.map((event) => event.charAt(0).toUpperCase() + event.slice(1)).join(" & ")
+          : "Your event";
+        previewFamily.textContent = familyInput.checked ? "Together with family" : "";
+        feedback.textContent = "";
+      }
+
+      nameInput.addEventListener("input", updateInvite);
+      familyInput.addEventListener("change", updateInvite);
+      document.querySelectorAll('input[name="event"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          if (selectedEvents().length === 0) {
+            input.checked = true;
+            eventHelp.textContent = "At least one event must stay selected.";
+            return;
+          }
+          eventHelp.textContent = "Select at least one. You can choose both.";
+          updateInvite();
+        });
+      });
+
+      copyButton.addEventListener("click", async () => {
+        if (!invitationUrl) return;
+        try {
+          await navigator.clipboard.writeText(invitationUrl);
+          feedback.textContent = "Invitation link copied.";
+        } catch (error) {
+          feedback.textContent = "Could not copy automatically. Please select and copy the link above.";
+          console.error("Unable to copy invitation URL:", error);
+        }
+      });
+
+      whatsappButton.addEventListener("click", () => {
+        if (!invitationUrl) return;
+        const shareUrl = `https://wa.me/?text=${encodeURIComponent(invitationUrl)}`;
+        window.open(shareUrl, "_blank", "noopener,noreferrer");
+      });
+
+      updateInvite();
+    })();
+  </script>
+</body>
+</html>
